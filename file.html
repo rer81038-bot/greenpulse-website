@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenPulse Eco-Cafe & Meal Prep</title>
+  <style>
+    :root {
+      --green: #2E5A44;
+      --oat: #F5F2EB;
+      --charcoal: #333333;
+      --light-green: #4d7a63;
+      --white: #ffffff;
+      --soft-border: #d9d3c7;
+      --card: #fffdf9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--oat);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--green);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      font-weight: 600;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: var(--light-green);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(rgba(46, 90, 68, 0.72), rgba(46, 90, 68, 0.72)),
+        url('[images.unsplash.com](https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=80)') center/cover no-repeat;
+      color: white;
+      padding: 90px 30px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 20px;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--green);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--green);
+      color: var(--green);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--soft-border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    h2 {
+      color: var(--green);
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--green);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      background: white;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--soft-border);
+      padding: 14px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--green);
+      color: white;
+    }
+
+    form {
+      background: white;
+      border: 1px solid var(--soft-border);
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #bdb7aa;
+      font-size: 1rem;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .submit-btn {
+      background: var(--green);
+      color: white;
+    }
+
+    .success-message {
+      margin-top: 18px;
+      padding: 14px;
+      background: #e6f4ea;
+      color: #1f5d35;
+      border: 1px solid #b8dfc2;
+      border-radius: 8px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .video-wrap iframe {
+      width: 100%;
+      min-height: 315px;
+      border: 0;
+      border-radius: 14px;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .hours p {
+      margin: 6px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #5f5b52;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e4efe9;
+      color: var(--green);
+      font-size: 0.9rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3,
+      .grid-2,
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav a {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">GreenPulse Eco-Cafe</div>
+      <nav>
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#order" class="nav-link">Order</a>
+        <a href="#sourcing" class="nav-link">Sourcing</a>
+        <a href="#blog" class="nav-link">Blog</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>Good Food That Does Good.</h1>
+        <p>
+          GreenPulse Eco-Cafe brings together sustainable cafe dining and weekly meal prep subscriptions
+          for health-conscious professionals, students, and environmentally aware local customers.
+        </p>
+        <a href="#menu" class="btn nav-link">View This Week's Menu</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag">Fresh Daily</div>
+          <h2>Locally Made Meals</h2>
+          <p>Enjoy balanced, plant-forward meals prepared using fresh seasonal ingredients from trusted local suppliers.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Flexible Plans</div>
+          <h2>Subscription Options</h2>
+          <p>Choose from lunch-only, lunch plus dinner, or full weekly coverage to suit your routine and goals.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Eco Promise</div>
+          <h2>Sustainability First</h2>
+          <p>We reduce waste, support local farms, and use low-impact packaging to make everyday eating more responsible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="page">
+      <div class="card">
+        <h2>Menu & Pricing</h2>
+        <p>Choose cafe favourites or subscribe to a weekly meal prep package designed for convenience and sustainability.</p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card">
+          <img src="[images.unsplash.com](https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80)" alt="Vibrant plant-based salad bowl">
+          <h3>Cafe Highlights</h3>
+          <p>Seasonal salad bowls, soups, wraps, smoothies, and low-waste bakery specials available daily.</p>
+        </div>
+        <div class="card">
+          <img src="[images.unsplash.com](https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80)" alt="Meal prep containers with healthy food">
+          <h3>Meal Prep Packages</h3>
+          <p>Prepared in reusable or recyclable packaging with clear nutritional structure and portion planning.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Weekly Subscription Table</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Details</th>
+              <th>Price per Week</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Green Core</td>
+              <td>5 Plant-based lunches</td>
+              <td>£39.99</td>
+            </tr>
+            <tr>
+              <td>Green Plus</td>
+              <td>5 Lunches + 5 Dinners</td>
+              <td>£74.99</td>
+            </tr>
+            <tr>
+              <td>Eco Deluxe</td>
+              <td>7 Days full meal coverage</td>
+              <td>£99.99</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top: 18px;">
+          <a href="#order" class="btn nav-link" style="background: var(--green); color: white;">Subscribe Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="page">
+      <div class="card">
+        <h2>Order Form</h2>
+        <p>Complete the form below to apply for your meal prep subscription.</p>
+      </div>
+
+      <form id="orderForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+        <label for="package">Select Package</label>
+        <select id="package" name="package" required>
+          <option value="">Choose a package</option>
+          <option value="Green Core">Green Core</option>
+          <option value="Green Plus">Green Plus</option>
+          <option value="Eco Deluxe">Eco Deluxe</option>
+        </select>
+
+        <label for="dietary">Dietary Requirements / Allergies</label>
+        <textarea id="dietary" name="dietary" placeholder="List any allergies, dietary needs, or preferences"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn submit-btn">Submit Application & Pay</button>
+          <button type="reset" class="btn btn-secondary">Clear Form</button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+          Thank you. Your subscription request has been submitted successfully.
+        </div>
+      </form>
+    </section>
+
+    <section id="sourcing" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <h2>About Our Sourcing</h2>
+          <p>
+            GreenPulse partners with organic farms and responsible suppliers within a 30-mile radius wherever possible.
+            This reduces transport impact while keeping ingredients fresher.
+          </p>
+          <p>
+            Our packaging policy prioritises recyclable, compostable, and low-plastic solutions to support a zero-waste direction.
+          </p>
+          <p>
+            We believe customers should know where their food comes from and how it is produced.
+          </p>
+          <p>
+            <a href="[soilassociation.org](https://www.soilassociation.org/)" target="_blank" rel="noopener noreferrer">Read UK Organic Sourcing Guidelines</a>
+          </p>
+        </div>
+
+        <div class="card video-wrap">
+          <h3>Meet Our Local Farm Partners</h3>
+          <iframe
+            src="[youtube.com](https://www.youtube.com/embed/2R7bl01aqWA)"
+            title="Local farm and sustainability video"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="page">
+      <div class="card">
+        <h2>Sustainability Blog</h2>
+        <p>Simple ideas, practical food tips, and low-waste habits for everyday life.</p>
+      </div>
+
+      <div class="blog-grid" style="margin-top: 20px;">
+        <div class="card blog-card">
+          <img src="[images.unsplash.com](https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80)" alt="Healthy food preparation on a table">
+          <h3>3 Ways to Reduce Food Waste at Home This Week</h3>
+          <p>Use batch cooking, smarter storage, and leftover planning to cut waste without making meals boring.</p>
+          <a href="[wrap.ngo](https://www.wrap.ngo/taking-action/food-drink/consumer-food-waste)" target="_blank" rel="noopener noreferrer">Read Full Article...</a>
+        </div>
+
+        <div class="card blog-card">
+          <img src="[images.unsplash.com](https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80)" alt="Fresh produce growing in a field">
+          <h3>Why Local Sourcing Matters More Than You Think</h3>
+          <p>Shorter supply chains can strengthen local economies and improve freshness and traceability.</p>
+          <a href="[soilassociation.org](https://www.soilassociation.org/)" target="_blank" rel="noopener noreferrer">Read Full Article...</a>
+        </div>
+
+        <div class="card blog-card">
+          <img src="[images.unsplash.com](https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=80)" alt="Meal prep containers arranged neatly">
+          <h3>Meal Prep for Busy Students and Professionals</h3>
+          <p>A realistic guide to saving time, reducing stress, and eating more consistently through weekly meal planning.</p>
+          <a href="#order" class="nav-link">Read Full Article...</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="page">
+      <div class="grid-2">
+        <div class="card hours">
+          <h2>Contact & Location</h2>
+          <p><strong>Address:</strong> 24 Market Street, London, UK</p>
+          <p><strong>Email:</strong> hello@greenpulsecafe.co.uk</p>
+          <p><strong>Phone:</strong> +44 20 1234 5678</p>
+
+          <h3>Opening Hours</h3>
+          <p><strong>Monday - Friday:</strong> 7:30 AM - 7:00 PM</p>
+          <p><strong>Saturday:</strong> 8:00 AM - 6:00 PM</p>
+          <p><strong>Sunday:</strong> 9:00 AM - 4:00 PM</p>
+        </div>
+
+        <div class="card">
+          <h3>Find Us</h3>
+          <p>Use the map service below for live directions.</p>
+          <img
+            src="[images.unsplash.com](https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80)"
+            alt="Map style location image"
+            style="width:100%; border-radius:12px; height:260px; object-fit:cover;"
+          />
+          <p style="margin-top: 14px;">
+            <a href="[google.com](https://www.google.com/maps)" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 GreenPulse Eco-Cafe & Meal Prep. Sustainable food for everyday life.</p>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page');
+
+    function showPageFromHash() {
+      const hash = window.location.hash || '#home';
+      const targetId = hash.replace('#', '');
+
+      pages.forEach(page => {
+        page.classList.toggle('active', page.id === targetId);
+      });
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        link.classList.toggle('active', href === `#${targetId}`);
+      });
+
+      const pageExists = [...pages].some(page => page.id === targetId);
+      if (!pageExists) {
+        document.getElementById('home').classList.add('active');
+      }
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        setTimeout(showPageFromHash, 0);
+      });
+    });
+
+    window.addEventListener('hashchange', showPageFromHash);
+    window.addEventListener('load', showPageFromHash);
+
+    const orderForm = document.getElementById('orderForm');
+    const successMessage = document.getElementById('successMessage');
+
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      successMessage.style.display = 'block';
+      orderForm.reset();
+    });
+
+    orderForm.addEventListener('reset', function () {
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 0);
+    });
+  </script>
+</body>
+</html>
